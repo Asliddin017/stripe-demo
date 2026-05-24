@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Do'kon</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .card { border: 1px solid #ddd; border-radius: 12px; padding: 24px; text-align: center; }
+        .price { font-size: 28px; font-weight: bold; color: #635bff; margin: 12px 0; }
+        button { background: #635bff; color: white; border: none; padding: 12px 24px;
+                 border-radius: 8px; cursor: pointer; width: 100%; font-size: 16px; }
+        button:hover { background: #4f46e5; }
+    </style>
+</head>
+<body>
+    <h1>🛍️ Kurslar do'koni</h1>
+    <div class="products">
+        {% for product in products %}
+        <div class="card">
+            <h2>{{ product.name }}</h2>
+            <div class="price">${{ product.price // 100 }}</div>
+            <form action="/create-checkout-session" method="POST">
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <button type="submit">Sotib olish →</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

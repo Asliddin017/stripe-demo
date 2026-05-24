@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>To'lov muvaffaqiyatli</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 100px; }
+        .checkmark { font-size: 80px; }
+        .amount { font-size: 32px; color: #635bff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="checkmark">✅</div>
+    <h1>To'lov muvaffaqiyatli!</h1>
+    <p class="amount">
+        ${{ session.amount_total // 100 }}
+    </p>
+    <p>{{ session.customer_details.email }}</p>
+    <a href="/">← Orqaga</a>
+</body>
+</html>
